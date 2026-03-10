@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotivationBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <h1>MotivationBot 💡</h1>
+            <p>Parle-moi de tes problèmes, je suis là pour t'aider !</p>
+        </header>
+
+        <div class="chat-history">
+            <!-- Message de bienvenue -->
+            <div class="message bot-message">
+                <div class="bubble bot-bubble">
+                    Bonjour ! Comment te sens-tu aujourd'hui par rapport à tes études ?
+                </div>
+            </div>
+
+            {% if user_message %}
+            <!-- Message de l'utilisateur -->
+            <div class="message user-message">
+                <div class="bubble user-bubble">
+                    {{ user_message }}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if bot_response %}
+            <!-- Réponse du bot -->
+            <div class="message bot-message">
+                <div class="bubble bot-bubble">
+                    {{ bot_response }}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="chat-input-area">
+            <form method="POST" action="/" class="chat-form">
+                <input type="text" name="message" placeholder="Écris ton problème ici (ex: je suis fatigué)..." required autocomplete="off" autofocus>
+                <button type="submit">Envoyer</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
